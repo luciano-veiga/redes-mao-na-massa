@@ -1,0 +1,71 @@
+! ============================================================
+! CORE2 - Switch layer 3 (HSRP Standby, STP secundário)
+! Configuração final consolidada das aulas 8 a 12.
+! Linhas marcadas com [consolidado] espelham o CORE1 e não
+! aparecem literalmente no material.
+! ============================================================
+enable
+configure terminal
+hostname CORE2
+
+! [consolidado] mesmas VLANs do CORE1
+vlan 100
+ name FINANCEIRO
+vlan 200
+ name RH
+vlan 300
+ name DIRETORIA
+vlan 400
+ name DC
+vlan 500
+ name INTERNET
+
+ip routing
+
+! [consolidado] trunks espelhando o CORE1
+interface range GigabitEthernet1/0/3 - 6
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+interface GigabitEthernet1/0/7
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+! --- EtherChannel LACP com o CORE1 (aula 8) ---
+interface range GigabitEthernet1/0/1 - 2
+ channel-group 1 mode active
+! [consolidado] trunk no Port-channel
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+! --- Spanning Tree (aula 9) ---
+spanning-tree vlan 100,200 priority 4096
+
+! --- SVIs com HSRP (aula 11) ---
+interface Vlan100
+ ip address 172.16.0.3 255.255.255.0
+ standby version 2
+ standby 100 ip 172.16.0.1
+interface Vlan200
+ ip address 172.16.10.3 255.255.255.0
+ standby version 2
+ standby 200 ip 172.16.10.1
+interface Vlan300
+ ip address 172.16.20.3 255.255.255.0
+ standby version 2
+ standby 300 ip 172.16.20.1
+interface Vlan400
+ ip address 10.0.0.3 255.255.255.0
+ standby version 2
+ standby 400 ip 10.0.0.1
+
+! --- Saída para o ISP Brócolis (aula 11) ---
+interface Vlan500
+ ip address 10.99.99.11 255.255.255.0
+interface GigabitEthernet1/0/9
+ switchport access vlan 500
+ switchport mode access
+ip route 0.0.0.0 0.0.0.0 10.99.99.2
+
+end
+write memory

@@ -1,0 +1,15 @@
+! AC1 - Acesso FINANCEIRO (aula 4)
+! O trunk nas portas Gi0/1 e Gi0/2 é formado a partir do lado do CORE.
+enable
+configure terminal
+hostname AC1
+vlan 100
+ name FINANCEIRO
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 100
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 100
+end
+write memory

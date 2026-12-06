@@ -1,0 +1,19 @@
+! DC2 - Switch do Data Center (aulas 5 e 12)
+! Atenção: a SVI abaixo (10.0.0.1) conflita com o VIP HSRP da aula 11.
+! Veja docs/observacoes.md. Remova-a ao integrar o HSRP.
+enable
+configure terminal
+hostname DC2
+vlan 400
+ name DC
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 400
+! Aula 12: porta do servidor WEB
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 400
+interface Vlan400
+ ip address 10.0.0.1 255.255.255.0
+end
+write memory

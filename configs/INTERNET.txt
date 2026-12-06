@@ -1,0 +1,19 @@
+! INTERNET - Roteador que simula a internet (aulas 7 e 11)
+enable
+configure terminal
+hostname INTERNET
+
+! Destino de teste
+interface Loopback0
+ ip address 8.8.8.8 255.255.255.0
+! Link com o ISP Batata
+interface GigabitEthernet7/0
+ ip address 1.1.1.2 255.255.255.252
+ no shutdown
+! Link com o ISP Brócolis
+interface GigabitEthernet6/0
+ ip address 2.2.2.2 255.255.255.252
+ no shutdown
+
+end
+write memory

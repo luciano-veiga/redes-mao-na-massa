@@ -1,0 +1,89 @@
+! ============================================================
+! CORE1 - Switch layer 3 (HSRP Active, STP root)
+! Configuração final consolidada das aulas 4 a 12.
+! Linhas marcadas com [consolidado] foram acrescentadas para o
+! lab funcionar do zero e não aparecem literalmente no material.
+! ============================================================
+enable
+configure terminal
+hostname CORE1
+
+vlan 100
+ name FINANCEIRO
+vlan 200
+ name RH
+vlan 300
+ name DIRETORIA
+vlan 400
+ name DC
+vlan 500
+ name INTERNET
+
+ip routing
+
+! --- Trunks para AC1..AC4 e DC (aulas 4 e 5) ---
+interface range GigabitEthernet1/0/3 - 6
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+interface GigabitEthernet1/0/7
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+! --- EtherChannel LACP com o CORE2 (aula 8) ---
+interface range GigabitEthernet1/0/1 - 2
+ channel-group 1 mode active
+! [consolidado] trunk no Port-channel
+interface Port-channel1
+ switchport trunk encapsulation dot1q
+ switchport mode trunk
+
+! --- Spanning Tree (aula 9) ---
+spanning-tree vlan 100,200 priority 0
+
+! --- SVIs com HSRP e DHCP relay (aulas 4, 5, 6, 10 e 11) ---
+interface Vlan100
+ ip address 172.16.0.2 255.255.255.0
+ ip helper-address 10.0.0.20
+ standby version 2
+ standby 100 ip 172.16.0.1
+ standby 100 priority 120
+ standby 100 preempt
+interface Vlan200
+ ip address 172.16.10.2 255.255.255.0
+ ip helper-address 10.0.0.20
+ standby version 2
+ standby 200 ip 172.16.10.1
+ standby 200 priority 120
+ standby 200 preempt
+interface Vlan300
+ ip address 172.16.20.2 255.255.255.0
+ ip helper-address 10.0.0.20
+ standby version 2
+ standby 300 ip 172.16.20.1
+ standby 300 priority 120
+ standby 300 preempt
+interface Vlan400
+ ip address 10.0.0.2 255.255.255.0
+ standby version 2
+ standby 400 ip 10.0.0.1
+ standby 400 priority 120
+ standby 400 preempt
+ ip access-group 100 out
+
+! --- Saída para o ISP Batata (aula 6) ---
+interface Vlan500
+ ip address 10.99.99.10 255.255.255.0
+ no shutdown
+interface GigabitEthernet1/0/9
+ switchport mode access
+ switchport access vlan 500
+ip route 0.0.0.0 0.0.0.0 10.99.99.1
+
+! --- ACL (aula 12) ---
+! Atenção: veja docs/observacoes.md sobre o IP 10.0.0.30
+access-list 100 deny   tcp 172.16.0.0 0.0.0.255 host 10.0.0.30 eq www
+access-list 100 deny   tcp 172.16.0.0 0.0.0.255 host 10.0.0.30 eq 443
+access-list 100 permit ip any any
+
+end
+write memory

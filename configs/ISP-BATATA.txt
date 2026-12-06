@@ -1,0 +1,27 @@
+! ISP-BATATA - Roteador PT-Router com NM-1CGE (aulas 6 e 7)
+enable
+configure terminal
+hostname ISP-BATATA
+
+interface GigabitEthernet6/0
+ ip address 10.99.99.1 255.255.255.0
+ ip nat inside
+ no shutdown
+interface GigabitEthernet7/0
+ ip address 1.1.1.1 255.255.255.252
+ ip nat outside
+ no shutdown
+
+access-list 1 permit any
+ip nat inside source list 1 interface GigabitEthernet7/0 overload
+
+! Rotas de retorno para as redes internas, via CORE1
+ip route 172.16.0.0  255.255.255.0 10.99.99.10
+ip route 172.16.10.0 255.255.255.0 10.99.99.10
+ip route 172.16.20.0 255.255.255.0 10.99.99.10
+ip route 10.0.0.0    255.255.255.0 10.99.99.10
+! Todo o resto vai para a Internet
+ip route 0.0.0.0 0.0.0.0 1.1.1.2
+
+end
+write memory

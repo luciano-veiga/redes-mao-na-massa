@@ -1,0 +1,17 @@
+! AC4 - Acesso FINANCEIRO e RH (aula 4)
+! O trunk nas portas Gi0/1 e Gi0/2 é formado a partir do lado do CORE.
+enable
+configure terminal
+hostname AC4
+vlan 100
+ name FINANCEIRO
+vlan 200
+ name RH
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 100
+interface FastEthernet0/2
+ switchport mode access
+ switchport access vlan 200
+end
+write memory

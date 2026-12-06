@@ -1,0 +1,12 @@
+! AC2 - Acesso RH (aulas 4 e 6)
+! O trunk nas portas Gi0/1 e Gi0/2 é formado a partir do lado do CORE.
+enable
+configure terminal
+hostname AC2
+vlan 200
+ name RH
+interface range FastEthernet0/1 - 3
+ switchport mode access
+ switchport access vlan 200
+end
+write memory

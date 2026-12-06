@@ -1,0 +1,14 @@
+! DC1 - Switch do Data Center
+! [consolidado] O material mostra apenas o DC2 (aula 5). Esta config
+! espelha o DC2 para o servidor WEB. O trunk para os cores é formado
+! a partir do lado do CORE.
+enable
+configure terminal
+hostname DC1
+vlan 400
+ name DC
+interface FastEthernet0/1
+ switchport mode access
+ switchport access vlan 400
+end
+write memory
