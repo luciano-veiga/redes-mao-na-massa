@@ -1,5 +1,7 @@
 # Redes: Mão na Massa (Packet Tracer)
 
+> **Laboratório de estudos:** estou me preparando para o CCNA e ainda não sou certificado. Os cenários são do curso básico de Packet Tracer (créditos no fim deste README), refeitos por mim para praticar.
+
 Documentação própria do **Curso de Rede Básico - Mão na massa**, de Gustavo Kalau, com a topologia completa montada no Cisco Packet Tracer e as configurações organizadas por equipamento.
 
 > Este repositório **não contém** os PDFs nem qualquer material original do curso. Todo o texto foi escrito para fins de estudo e consulta. O conteúdo oficial e os créditos pertencem a Gustavo Kalau: https://gustavokalau.com.br
@@ -54,7 +56,38 @@ Material extra: [comandos de verificação](docs/comandos-de-verificacao.md) e [
 2. Abra `topologia/aula-12-topologia-completa.pkt`.
 3. Se preferir montar do zero, siga as aulas em ordem e use os arquivos de `configs/` como referência final.
 
+## Como rodar
+
+Abra o arquivo `.pkt` em `topologia/` no Cisco Packet Tracer e confira as configs em `configs/` e os resumos em `docs/` (detalhes em "Como usar").
+
+## O que este projeto prova
+
+Prática de VLAN, DHCP, NAT, EtherChannel, STP, HSRP e ACL em laboratório simulado, com configs por equipamento.
+
+## Como funciona
+
+Topologia com dois cores, HSRP nas VLANs 100 a 400 e saída para dois ISPs simulados, conforme o resumo acima.
+
+## Evidências
+
+Arquivo `.pkt` da topologia completa, configs finais por equipamento e documentação aula a aula neste repositório.
+
+## Limitações
+
+Ambiente simulado no Packet Tracer, não é rede de produção; cenários de curso básico refeitos para estudo.
+
+## Status
+
+Laboratório de estudos em evolução, ligado à minha preparação para o CCNA (ainda não certificado).
+
 ## Créditos
 
 Curso original: **Gustavo Kalau** (https://gustavokalau.com.br).
 Documentação, organização das configs e observações: **Luciano Veiga**.
+
+## Autor
+
+Feito por **Luciano Veiga** — Redes, Cloud e Segurança.
+
+*Redes inteligentes. Pessoas conectadas.*
+
